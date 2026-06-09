@@ -13,9 +13,9 @@
     @apply bg-slate-900 text-slate-200;
   }
   
-  /* Hide default cursor on desktop screens to favor custom cursor */
-  @media (min-width: 1024px) {
-    body, a, button, input, textarea, select {
+  /* Hide default cursor on devices with a mouse to favor custom cursor */
+  @media (pointer: fine) {
+    body, a, button, input, textarea, select, .cursor-pointer {
       cursor: none !important;
     }
   }

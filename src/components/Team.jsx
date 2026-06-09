@@ -1,8 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Globe, Mail } from 'lucide-react';
-import omkarImg from '../assets/images/onkar.png';
-import divyaImg from '../assets/images/Divya.jpeg';
+import omkarImg from '../assets/images/onkar.webp';
+import divyaImg from '../assets/images/Divya.webp';
 
 const Team = () => {
   const team = [
@@ -65,7 +65,7 @@ const Team = () => {
             >
               <div className="w-40 h-40 shrink-0 bg-slate-100 dark:bg-slate-700 rounded-full flex items-center justify-center border-4 border-white dark:border-slate-900 shadow-xl overflow-hidden relative group-hover:shadow-[0_0_30px_rgba(20,184,166,0.3)] transition-all duration-500">
                 {member.image ? (
-                  <img src={member.image} alt={member.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                  <img src={member.image} alt={member.name} className="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500" />
                 ) : (
                   <span className="text-4xl font-bold text-slate-400 dark:text-slate-500">{member.name.charAt(0)}</span>
                 )}

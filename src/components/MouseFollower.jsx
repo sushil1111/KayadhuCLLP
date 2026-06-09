@@ -70,8 +70,8 @@ const MouseFollower = () => {
   const background = useMotionTemplate`radial-gradient(600px circle at ${glowX}px ${glowY}px, rgba(20, 184, 166, 0.12), transparent 80%)`;
 
   useEffect(() => {
-    // Prevent execution on touch devices
-    if (window.matchMedia('(pointer: coarse)').matches) return;
+    // Prevent execution on touch-only devices
+    if (window.matchMedia('(hover: none) and (pointer: coarse)').matches) return;
 
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -92,7 +92,7 @@ const MouseFollower = () => {
     const handleMouseMove = (e) => {
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
-      if (!isVisible) setIsVisible(true);
+      setIsVisible(true);
 
       // Calculate directional vector for particles based on movement
       if (lastX !== -1000) {
@@ -126,7 +126,8 @@ const MouseFollower = () => {
         e.target.tagName === 'BUTTON' ||
         e.target.closest('a') ||
         e.target.closest('button') ||
-        e.target.closest('[role="button"]')
+        e.target.closest('[role="button"]') ||
+        e.target.closest('.cursor-pointer')
       ) {
         setIsHovering(true);
       } else {
@@ -167,10 +168,10 @@ const MouseFollower = () => {
       document.removeEventListener('mouseenter', handleMouseEnter);
       cancelAnimationFrame(animationFrameId);
     };
-  }, [mouseX, mouseY, isVisible]);
+  }, [mouseX, mouseY]);
 
-  // Hide entirely on touch devices
-  const isTouchDevice = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches;
+  // Hide entirely on touch-only devices
+  const isTouchDevice = typeof window !== 'undefined' && window.matchMedia('(hover: none) and (pointer: coarse)').matches;
   if (isTouchDevice) {
     return null;
   }
@@ -197,11 +198,10 @@ const MouseFollower = () => {
       
       {/* Custom Cursor Arrow */}
       <motion.div
-        className="fixed top-0 left-0 pointer-events-none z-[9999] hidden lg:block mix-blend-difference"
+        className="fixed top-0 left-0 pointer-events-none z-[9999] mix-blend-difference"
         style={{
           x: arrowX,
           y: arrowY,
-          opacity: isVisible ? 1 : 0,
           scale: isHovering ? 1.2 : 1,
           rotate: isHovering ? -10 : 0,
         }}

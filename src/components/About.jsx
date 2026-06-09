@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Target, Award, Zap, ChevronDown, ChevronUp } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import founderImg from '../assets/images/Devendra.png';
+import founderImg from '../assets/images/Devendra.webp';
 
 const About = () => {
   const [isBioExpanded, setIsBioExpanded] = useState(false);
@@ -79,7 +79,7 @@ const About = () => {
               <img 
                 src={founderImg} 
                 alt="Devendra Biyani - Founder" 
-                className="w-full h-[500px] object-contain bg-slate-100 dark:bg-slate-800 group-hover:scale-105 transition-transform duration-700"
+                className="w-full h-[500px] object-cover object-top bg-slate-100 dark:bg-slate-800 group-hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-slate-900/90 via-slate-900/60 to-transparent p-6 sm:p-8 pt-20 z-20 translate-y-2 opacity-90 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
                 <h4 className="text-2xl font-bold text-white mb-1">Devendra Biyani</h4>

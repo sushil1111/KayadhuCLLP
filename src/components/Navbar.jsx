@@ -2,8 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useTheme } from '../context/ThemeContext';
 import { Sun, Moon, Menu, X } from 'lucide-react';
 import { motion } from 'framer-motion';
-import logoLight from '../assets/images/logo/logo.png';
-import logoDark from '../assets/images/logo/logo-glow.png';
+import logoLight from '../assets/images/logo/logo.webp';
+import logoDark from '../assets/images/logo/logo-glow.webp';
 
 const navLinks = [
   { name: 'Home', href: '/#home' },
@@ -61,9 +61,9 @@ const Navbar = () => {
         <div className="flex justify-between items-center">
           {/* Logo */}
           <a href="#home" className="flex items-center space-x-2 group">
-            <img src={logoLight} alt="Kayadu Consulting Logo" className="h-10 w-auto dark:hidden" />
-            <img src={logoDark} alt="Kayadu Consulting Logo" className="h-10 w-auto hidden dark:block" />
-            <span className="font-bold text-xl tracking-tight text-slate-900 dark:text-white">
+            <img src={logoLight} alt="Kayadu Consulting Logo" className="h-8 w-auto dark:hidden grayscale" />
+            <img src={logoDark} alt="Kayadu Consulting Logo" className="h-10 w-auto hidden dark:block scale-125 origin-left" />
+            <span className="font-bold text-xl tracking-tight text-slate-900 dark:text-white ml-2">
               Kayadu Consulting <span className="text-brand-teal">LLP</span>
             </span>
           </a>

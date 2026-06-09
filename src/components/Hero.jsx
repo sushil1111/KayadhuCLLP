@@ -59,7 +59,7 @@ const Hero = () => {
         >
           <a
             href="#contact"
-            className="group px-8 py-4 bg-brand-blue text-white rounded-full font-semibold hover:bg-blue-800 transition-all flex items-center shadow-lg shadow-brand-blue/20"
+            className="group px-8 py-4 bg-brand-teal text-white rounded-full font-semibold hover:bg-brand-teal/90 transition-all flex items-center shadow-lg shadow-brand-teal/20"
           >
             Get a Consultation
             <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
@@ -77,7 +77,7 @@ const Hero = () => {
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.5 }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-20 max-w-4xl mx-auto"
+          className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mt-20 max-w-4xl mx-auto"
         >
           {[
             { label: 'Years Experience', value: '3+', icon: TrendingUp },
@@ -87,7 +87,7 @@ const Hero = () => {
           ].map((stat, i) => {
              const Icon = stat.icon || ShieldCheck;
              return (
-              <div key={i} className="group flex flex-col items-center p-6 bg-white/50 dark:bg-slate-800/50 backdrop-blur-sm rounded-2xl border border-slate-100 dark:border-slate-700/50 hover:border-brand-teal/50 dark:hover:border-brand-teal/50 transition-all duration-500 hover:shadow-[0_20px_40px_-15px_rgba(20,184,166,0.15)] dark:hover:shadow-[0_20px_40px_-15px_rgba(20,184,166,0.3)] hover:-translate-y-2 relative overflow-hidden z-10">
+              <div key={i} className="group flex flex-col items-center p-4 bg-white/50 dark:bg-slate-800/50 backdrop-blur-sm rounded-2xl border border-slate-100 dark:border-slate-700/50 hover:border-brand-teal/50 dark:hover:border-brand-teal/50 transition-all duration-500 hover:shadow-[0_20px_40px_-15px_rgba(20,184,166,0.15)] dark:hover:shadow-[0_20px_40px_-15px_rgba(20,184,166,0.3)] hover:-translate-y-2 relative overflow-hidden z-10">
                 <div className="absolute -right-10 -top-10 w-24 h-24 bg-brand-teal/10 dark:bg-brand-teal/20 blur-2xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
                 <Icon className="relative z-10 w-8 h-8 text-brand-teal mb-3 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6 drop-shadow-sm group-hover:drop-shadow-[0_0_8px_rgba(20,184,166,0.5)]" />
                 <span className="relative z-10 text-3xl font-bold text-slate-900 dark:text-white mb-1 transition-colors duration-300">{stat.value}</span>

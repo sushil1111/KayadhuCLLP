@@ -1,6 +1,8 @@
 import React from 'react';
 import { Globe, Mail, Phone } from 'lucide-react';
-import logoDark from '../assets/images/logo/logo-glow.png';
+import { Link } from 'react-router-dom';
+import logoDark from '../assets/images/logo/logo-glow.webp';
+import { servicesData } from '../data/services';
 
 const Footer = () => {
   return (
@@ -9,9 +11,9 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           
           <div className="col-span-1 md:col-span-2">
-            <a href="#home" className="flex items-center space-x-2 mb-6">
-              <img src={logoDark} alt="Kayadu Consulting Logo" className="h-10 w-auto" />
-              <span className="font-bold text-xl tracking-tight text-white">
+            <a href="/#home" className="flex items-center space-x-2 mb-6">
+              <img src={logoDark} alt="Kayadu Consulting Logo" className="h-10 w-auto scale-125 origin-left" />
+              <span className="font-bold text-xl tracking-tight text-white ml-2">
                 Kayadu Consulting <span className="text-brand-teal">LLP</span>
               </span>
             </a>
@@ -34,20 +36,23 @@ const Footer = () => {
           <div>
             <h4 className="text-white font-semibold mb-6">Quick Links</h4>
             <ul className="space-y-4 text-slate-400">
-              <li><a href="#home" className="hover:text-brand-teal transition-colors">Home</a></li>
-              <li><a href="#services" className="hover:text-brand-teal transition-colors">Services</a></li>
-              <li><a href="#about" className="hover:text-brand-teal transition-colors">About Us</a></li>
-              <li><a href="#contact" className="hover:text-brand-teal transition-colors">Contact</a></li>
+              <li><a href="/#home" className="hover:text-brand-teal transition-colors">Home</a></li>
+              <li><a href="/#services" className="hover:text-brand-teal transition-colors">Services</a></li>
+              <li><a href="/#about" className="hover:text-brand-teal transition-colors">About Us</a></li>
+              <li><a href="/#contact" className="hover:text-brand-teal transition-colors">Contact</a></li>
             </ul>
           </div>
 
           <div>
             <h4 className="text-white font-semibold mb-6">Services</h4>
             <ul className="space-y-4 text-slate-400">
-              <li>Audit & Assurance</li>
-              <li>Tax Consulting</li>
-              <li>Financial Advisory</li>
-              <li>Corporate Compliance</li>
+              {servicesData.slice(0, 5).map((service) => (
+                <li key={service.id}>
+                  <Link to={`/services/${service.id}`} className="hover:text-brand-teal transition-colors line-clamp-1">
+                    {service.title}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 

@@ -115,7 +115,7 @@ const Contact = () => {
             </div>
 
             {/* Map Section Inside Details */}
-            <div className="mt-10 rounded-2xl overflow-hidden shadow-md border border-slate-100 dark:border-slate-700 flex-shrink-0">
+            <div className="mt-10 rounded-2xl overflow-hidden shadow-md border border-slate-100 dark:border-slate-700 flex-shrink-0 relative group/map">
               <iframe 
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3781.3182760939494!2d73.78691092704578!3d18.604748871512907!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2b91cd53b0c35%3A0x8e36ada01435cf7d!2sGk%20Dwarka%20Sai%2C%20Rahatani%20Gaon%2C%20Pawana%20Nagar%2C%20Rahatani%2C%20Pimpri-Chinchwad%2C%20Maharashtra%20411017!5e0!3m2!1sen!2sin!4v1778616505311!5m2!1sen!2sin" 
                 width="100%" 
@@ -126,6 +126,17 @@ const Contact = () => {
                 referrerPolicy="no-referrer-when-downgrade"
                 title="Office Location Map"
               ></iframe>
+              
+              {/* Floating Location Box */}
+              <div className="absolute bottom-4 left-4 right-4 sm:right-auto sm:w-[85%] bg-white/95 dark:bg-slate-900/95 backdrop-blur-md p-4 rounded-xl shadow-xl border border-slate-200/50 dark:border-slate-700/50 flex items-start gap-3 translate-y-2 opacity-90 group-hover/map:translate-y-0 group-hover/map:opacity-100 transition-all duration-300 pointer-events-none">
+                <div className="w-8 h-8 rounded-full bg-brand-teal/10 dark:bg-brand-teal/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <MapPin className="w-4 h-4 text-brand-teal" />
+                </div>
+                <div>
+                  <h6 className="text-sm font-bold text-slate-900 dark:text-white">Pune Office</h6>
+                  <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5 leading-snug">Gk Dwarka Sai, Rahatani Gaon, Pimpri-Chinchwad, Maharashtra 411017</p>
+                </div>
+              </div>
             </div>
           </motion.div>
 
